@@ -1,0 +1,32 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.dream.webviewapp'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.dream.webviewapp'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0.0'
+    }
+
+    signingConfigs {
+        release {
+            storeFile file('release.keystore')
+            storePassword System.getenv('RELEASE_STORE_PASSWORD') ?: 'android'
+            keyAlias System.getenv('RELEASE_KEY_ALIAS') ?: 'app'
+            keyPassword System.getenv('RELEASE_KEY_PASSWORD') ?: 'android'
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled false
+        }
+    }
+}
+
+dependencies {}
